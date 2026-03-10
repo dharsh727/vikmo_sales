@@ -8,6 +8,20 @@ from .serializers import (
     OrderSerializer, OrderCreateUpdateSerializer
 )
 
+
+@api_view(['GET'])
+def api_index(request):
+    return Response({
+        'message': 'Vikmo Sales API is running',
+        'endpoints': {
+            'products': '/api/products/',
+            'dealers': '/api/dealers/',
+            'orders': '/api/orders/',
+            'inventory': '/api/inventory/',
+        }
+    })
+
+
 class ProductListCreateView(generics.ListCreateAPIView):
     queryset = Product.objects.all()
     serializer_class = ProductSerializer
@@ -24,7 +38,7 @@ class DealerDetailView(generics.RetrieveUpdateDestroyAPIView):
     queryset = Dealer.objects.all()
     serializer_class = DealerSerializer
 
-class InventoryListView(generics.ListAPIView):
+class InventoryListCreateView(generics.ListCreateAPIView):
     queryset = Inventory.objects.all()
     serializer_class = InventorySerializer
 
